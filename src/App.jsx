@@ -1,15 +1,19 @@
-import { useState } from 'react'
- 
-import HomePage from './pages/HomePage'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import MainLayout from './layouts/MainLayout'
+import PropertyDetails from './pages/PropertyDetails'
+import Home from './pages/Home'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-    <HomePage/>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route index element={<Home />} />
+          <Route path='/property-details' element={<PropertyDetails />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
