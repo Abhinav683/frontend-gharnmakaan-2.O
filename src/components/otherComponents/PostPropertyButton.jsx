@@ -1,12 +1,18 @@
 import { Box, Button } from "@mui/material";
 import { FaHouseCircleCheck } from "react-icons/fa6";
+import { Link } from "react-router-dom";
 
 export default function PostPropertyButton({
     onClick,
+    to = "/post-property",
     href,
     fullWidth = false,
     compact = false,
 }) {
+    const linkProps = href
+        ? { component: "a", href }
+        : { component: Link, to };
+
     return (
         <Box
             sx={{
@@ -20,11 +26,12 @@ export default function PostPropertyButton({
                 fullWidth={fullWidth}
                 variant="outlined"
                 disableElevation
-                href={href}
+                {...linkProps}
                 onClick={onClick}
                 startIcon={
                     !compact ? <FaHouseCircleCheck size={14} /> : null
-                } sx={{
+                }
+                sx={{
                     bgcolor: "transparent",
                     color: "var(--accent)",
                     border: "1px solid var(--accent)",
@@ -53,7 +60,7 @@ export default function PostPropertyButton({
                     },
                 }}
             >
-                 Post Property
+                Post Property
             </Button>
 
             <Box

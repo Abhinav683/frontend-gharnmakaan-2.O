@@ -45,11 +45,12 @@ export default function Navbar() {
                     px: { xs: 0, md: 2 },
                  }}
             >
-                <Container maxWidth="xl" disableGutters>
+                <Container maxWidth="xl" disableGutters sx={{display:"flex",justifyContent:"center",alignItems:"Center"}} >
                     <Box
                         sx={{
                             minHeight: { xs: 56, md: 62 },
                             px: { xs: 2, sm: 2.5, lg: 3 },
+                            width:{ xs: "100%",  md:"93%" ,lg: "86%" },
                             py: 0.5,
                             display: "flex",
                             alignItems: "center",
@@ -175,7 +176,7 @@ export default function Navbar() {
                         <Stack
                             direction="row"
                             alignItems="center"
-                            spacing={1.5}
+                            spacing={2}
                             sx={{
                                 display: { xs: "none", md: "flex" },
                             }}

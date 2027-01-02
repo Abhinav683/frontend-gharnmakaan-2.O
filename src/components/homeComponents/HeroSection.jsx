@@ -3,6 +3,11 @@ import Box from "@mui/material/Box";
 import SearchBar from "./SearchBar";
 
 export default function HeroSection() {
+    const handlePropertySearch = (values) => {
+    console.log("Search filters:", values);
+
+    // Connect your property search API here.
+  };
   return (
     <Box
       component="section"
@@ -11,7 +16,7 @@ export default function HeroSection() {
         position: "relative",
         overflow: "hidden",
         bgcolor: "var(--bg)",
-        mt: { xs: 0, md: -10 },
+        mt: { xs: 0, md: 0 },
       }}
     >
       {/* Desktop Hero */}
@@ -20,12 +25,11 @@ export default function HeroSection() {
           display: { xs: "none", md: "block" },
           width: "100%",
           height: "70vh",
-          position: "relative",
-        }}
+         }}
       >
         <Box
           component="img"
-          src="/images/hero-banner.webp"
+          src="/images/hero-banner22.webp"
           alt="Discover your next home"
           sx={{
             display: "block",
@@ -58,7 +62,7 @@ export default function HeroSection() {
       >
         <Box
           component="img"
-          src="/images/hero-image.webp"
+          src="/images/hero-banner2.webp"
           alt="Discover your next home"
           sx={{
             display: "block",
@@ -68,7 +72,8 @@ export default function HeroSection() {
         />
 
         <Box sx={{ px: 2, py: 2.5 }}>
-          <SearchBar />
+              <SearchBar onSearch={handlePropertySearch} />
+
         </Box>
       </Box>
     </Box>
